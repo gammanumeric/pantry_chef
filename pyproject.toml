@@ -1,7 +1,13 @@
 [project]
-name = "pantrychef"
+name = "pantry_chef"
 version = "1.0.0"
 requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "python-multipart>=0.0.9",
+  "pydantic>=2.6",
+]
 
 [tool.vercel]
 entrypoint = "backend.app.main:app"
