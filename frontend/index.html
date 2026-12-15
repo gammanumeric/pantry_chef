@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PantryChef</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">🍳</span> PantryChef</div>
+    <span id="mode-badge" class="badge hidden"></span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Point your camera at your fridge. Get dinner.</h1>
+      <p>Photograph your fridge and pantry, check what the AI found, then get recipes ranked by what you already have.</p>
+    </section>
+
+    <section class="card" id="step-scan">
+      <div class="step">1</div>
+      <h2>Scan your kitchen</h2>
+      <label class="dropzone" id="dropzone">
+        <input type="file" id="file-input" accept="image/*" multiple hidden>
+        <span id="drop-text">Drop up to 8 photos here, or click to choose</span>
+      </label>
+      <div id="previews" class="previews"></div>
+      <button id="scan-btn" class="btn primary" disabled>Detect ingredients</button>
+      <p id="scan-status" class="status"></p>
+    </section>
+
+    <section class="card" id="step-inventory">
+      <div class="step">2</div>
+      <h2>Check your inventory</h2>
+      <p class="muted">Remove anything the camera got wrong and add what it could not see. Click an item to mark it as <strong>use soon</strong>.</p>
+      <div id="inventory" class="chips"></div>
+      <form id="add-form" class="add-row">
+        <input id="add-input" type="text" placeholder="Add an ingredient, e.g. cumin" maxlength="40" aria-label="Add ingredient">
+        <button class="btn" type="submit">Add</button>
+      </form>
+      <p id="inventory-count" class="muted small"></p>
+    </section>
+
+    <section class="card" id="step-recipes">
+      <div class="step">3</div>
+      <h2>Find recipes</h2>
+      <div class="controls">
+        <div class="segmented" role="group" aria-label="Ranking mode">
+          <button type="button" data-mode="balanced" class="active">Best match</button>
+          <button type="button" data-mode="zero_waste">Zero-Waste</button>
+        </div>
+        <label>Cuisine
+          <select id="cuisine"></select>
+        </label>
+        <label>Max time
+          <select id="max-time">
+            <option value="">Any</option>
+            <option value="15">15 min</option>
+            <option value="30">30 min</option>
+            <option value="45">45 min</option>
+            <option value="60">1 hour</option>
+          </select>
+        </label>
+        <button id="find-btn" class="btn primary">Find recipes</button>
+      </div>
+      <p class="muted small" id="mode-help"></p>
+      <div id="results" class="results"></div>
+    </section>
+  </main>
+
+  <dialog id="recipe-dialog">
+    <div id="recipe-detail"></div>
+    <form method="dialog"><button class="btn">Close</button></form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

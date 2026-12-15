@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: pantrychef
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PANTRYCHEF_VISION
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
